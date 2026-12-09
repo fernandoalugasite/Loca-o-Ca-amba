@@ -99,14 +99,14 @@ export const siteConfig: SiteConfig = {
     nomeFantasia: 'Locação de Caçambas',
     razaoSocial: '',
     cnpj: '',
-    telefoneComercial: '',
+    telefoneComercial: '(31) 9098-2099',
     emailComercial: '',
     endereco: '',
     horarioAtendimento: '',
     regioesAtendidas: [],
   },
   whatsapp: {
-    numero: '',
+    numero: '553190982099',
     mensagemPadrao: 'Olá! Gostaria de solicitar um orçamento para aluguel de caçamba.',
   },
   identidadeVisual: {
