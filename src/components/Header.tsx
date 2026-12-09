@@ -25,9 +25,9 @@ export function Header({ onNavigate, onPendingConfig }: HeaderProps) {
   };
 
   return (
-    <header className="bg-white/95 backdrop-blur-sm border-b border-slate-200 md:sticky md:top-0 z-40">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4 lg:gap-8">
-        {/* Zona 1: Marca em linha única */}
+    <header className="w-full bg-white/95 backdrop-blur-sm border-b border-slate-200 md:sticky md:top-0 z-40">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-4 lg:gap-8 min-w-0">
+        {/* Zona 1: Marca em linha única com proteção contra estouro em telas estreitas */}
         <a
           href="/"
           onClick={(e) => {
@@ -35,7 +35,7 @@ export function Header({ onNavigate, onPendingConfig }: HeaderProps) {
             setMobileMenuOpen(false);
             onNavigate('/');
           }}
-          className="focus-visible:outline-amber-500 rounded-md"
+          className="min-w-0 flex items-center focus-visible:outline-amber-500 rounded-md"
         >
           <BrandLogo variant="dark" />
         </a>
@@ -61,7 +61,7 @@ export function Header({ onNavigate, onPendingConfig }: HeaderProps) {
         </nav>
 
         {/* Zona 3: 1 ação principal + gatilho mobile */}
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
           <WhatsAppAction
             origem="cabecalho"
             showIcon={false}
@@ -77,7 +77,7 @@ export function Header({ onNavigate, onPendingConfig }: HeaderProps) {
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-nav-drawer"
             aria-label={mobileMenuOpen ? 'Fechar menu de navegação' : 'Abrir menu de navegação'}
-            className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-md border border-slate-200 text-slate-700 hover:bg-slate-100 hover:text-slate-950 transition-colors cursor-pointer"
+            className="lg:hidden inline-flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-md border border-slate-200 text-slate-700 hover:bg-slate-100 hover:text-slate-950 transition-colors cursor-pointer shrink-0"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>

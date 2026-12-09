@@ -14,15 +14,15 @@ export function BrandLogo({ variant = 'dark' }: BrandLogoProps) {
 
   if (customLogo) {
     return (
-      <span className="inline-flex items-center gap-2.5 whitespace-nowrap shrink-0">
+      <span className="inline-flex items-center gap-2 sm:gap-2.5 min-w-0 max-w-full">
         <img
           src={customLogo}
           alt={siteConfig.identidadeVisual.logoAlt || brandName}
-          className="h-8 w-auto object-contain"
+          className="h-7 sm:h-8 w-auto object-contain shrink-0"
           referrerPolicy="no-referrer"
         />
         <span
-          className={`font-display text-lg font-bold tracking-tight whitespace-nowrap shrink-0 ${
+          className={`font-display text-base sm:text-lg font-bold tracking-tight truncate ${
             variant === 'light' ? 'text-white' : 'text-slate-900'
           }`}
         >
@@ -33,7 +33,7 @@ export function BrandLogo({ variant = 'dark' }: BrandLogoProps) {
   }
 
   return (
-    <span className="inline-flex items-center gap-2.5 whitespace-nowrap shrink-0">
+    <span className="inline-flex items-center gap-2 sm:gap-2.5 min-w-0 max-w-full">
       <svg
         width="32"
         height="32"
@@ -41,7 +41,7 @@ export function BrandLogo({ variant = 'dark' }: BrandLogoProps) {
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         aria-hidden="true"
-        className="shrink-0"
+        className="w-7 h-7 sm:w-8 sm:h-8 shrink-0"
       >
         <rect
           x="1"
@@ -71,7 +71,7 @@ export function BrandLogo({ variant = 'dark' }: BrandLogoProps) {
         />
       </svg>
       <span
-        className={`font-display text-lg font-bold tracking-tight whitespace-nowrap shrink-0 ${
+        className={`font-display text-base sm:text-lg font-bold tracking-tight truncate ${
           variant === 'light' ? 'text-white' : 'text-slate-900'
         }`}
       >

@@ -31,7 +31,7 @@ export function WhatsAppAction({
   const url = buildWhatsAppUrl(assunto);
 
   const baseClasses =
-    'inline-flex items-center justify-center gap-2 font-semibold transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500';
+    'inline-flex items-center justify-center gap-2 max-w-full text-center leading-snug sm:whitespace-nowrap font-semibold transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500';
 
   if (url) {
     return (

@@ -105,14 +105,14 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+    <div className="min-h-screen w-full max-w-full overflow-x-clip flex flex-col bg-slate-50 text-slate-900">
       <Header
         onNavigate={handleNavigate}
         onPendingConfig={handlePendingWhatsApp}
       />
 
       {route === '/' && (
-        <main className="flex-1">
+        <main className="flex-1 w-full min-w-0">
           <HeroSection
             onPendingConfig={handlePendingWhatsApp}
             onScrollToServices={handleScrollToServices}

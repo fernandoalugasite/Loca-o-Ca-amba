@@ -22,7 +22,7 @@ export function FinalCtaSection({ onPendingConfig }: FinalCtaSectionProps) {
         <WhatsAppAction
           origem="chamada_final"
           onPendingConfig={onPendingConfig}
-          className="w-full sm:w-auto px-8 py-4 text-base font-bold bg-emerald-600 hover:bg-emerald-500 text-white rounded-md shadow-sm"
+          className="w-full sm:w-auto px-5 sm:px-8 py-3.5 sm:py-4 text-sm sm:text-base font-bold bg-emerald-600 hover:bg-emerald-500 text-white rounded-md shadow-sm"
         >
           SOLICITAR ORÇAMENTO NO WHATSAPP
         </WhatsAppAction>
