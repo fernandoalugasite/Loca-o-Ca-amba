@@ -98,9 +98,9 @@ export const siteConfig: SiteConfig = {
   empresa: {
     nomeFantasia: 'Locação de Caçambas',
     razaoSocial: '',
-    cnpj: '',
-    telefoneComercial: '(31) 9098-2099',
-    emailComercial: '',
+    cnpj: '15.337.703/0001-87',
+    telefoneComercial: '',
+    emailComercial: 'contato@cacambaentulho.com',
     endereco: '',
     horarioAtendimento: '',
     regioesAtendidas: [],
