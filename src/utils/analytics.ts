@@ -86,9 +86,11 @@ export function initializeGoogleTags(): void {
   if (!primaryId) return;
 
   window.dataLayer = window.dataLayer || [];
-  window.gtag = function gtag(...args: unknown[]) {
-    window.dataLayer?.push(args);
-  };
+  if (typeof window.gtag !== 'function') {
+    window.gtag = function gtag(...args: unknown[]) {
+      window.dataLayer?.push(args);
+    };
+  }
 
   if (exigirConsentimentoCookies && consent !== 'granted') {
     window.gtag('consent', 'default', {
@@ -100,8 +102,6 @@ export function initializeGoogleTags(): void {
     });
   }
 
-  window.gtag('js', new Date());
-
   if (googleAnalyticsId.trim()) {
     window.gtag('config', googleAnalyticsId.trim(), {
       send_page_view: true,
@@ -112,24 +112,41 @@ export function initializeGoogleTags(): void {
     window.gtag('config', googleAdsId.trim());
   }
 
-  if (
-    googleTagId.trim() &&
-    googleTagId.trim() !== googleAnalyticsId.trim() &&
-    googleTagId.trim() !== googleAdsId.trim()
-  ) {
-    window.gtag('config', googleTagId.trim());
-  }
+  const isGtmId = primaryId.toUpperCase().startsWith('GTM-');
 
-  const existingScript = document.querySelector(
-    `script[src*="googletagmanager.com/gtag/js"]`
-  );
-  if (!existingScript) {
-    const script = document.createElement('script');
-    script.async = true;
-    script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(
-      primaryId
-    )}`;
-    document.head.appendChild(script);
+  if (isGtmId) {
+    const existingGtm = document.querySelector(
+      `script[src*="googletagmanager.com/gtm.js"]`
+    );
+    if (!existingGtm) {
+      const script = document.createElement('script');
+      script.async = true;
+      script.src = `https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(
+        primaryId
+      )}`;
+      document.head.appendChild(script);
+    }
+  } else {
+    window.gtag('js', new Date());
+    if (
+      googleTagId.trim() &&
+      googleTagId.trim() !== googleAnalyticsId.trim() &&
+      googleTagId.trim() !== googleAdsId.trim()
+    ) {
+      window.gtag('config', googleTagId.trim());
+    }
+
+    const existingScript = document.querySelector(
+      `script[src*="googletagmanager.com/gtag/js"]`
+    );
+    if (!existingScript) {
+      const script = document.createElement('script');
+      script.async = true;
+      script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(
+        primaryId
+      )}`;
+      document.head.appendChild(script);
+    }
   }
 
   tagsInitialized = true;
@@ -149,6 +166,13 @@ export function trackWhatsAppClick(buttonLocation: string): void {
   if (exigirConsentimentoCookies && consent === 'denied') {
     return;
   }
+
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({
+    event: 'whatsapp_click',
+    event_category: 'conversion',
+    button_location: buttonLocation,
+  });
 
   if (typeof window.gtag === 'function') {
     window.gtag('event', 'whatsapp_click', {

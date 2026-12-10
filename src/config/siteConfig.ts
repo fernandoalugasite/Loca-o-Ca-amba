@@ -122,11 +122,11 @@ export const siteConfig: SiteConfig = {
     urlSite: '',
   },
   rastreamento: {
-    googleTagId: '',
+    googleTagId: 'GTM-5S6946Z4',
     googleAdsId: '',
     googleAdsConversionLabel: '',
     googleAnalyticsId: '',
-    exigirConsentimentoCookies: true,
+    exigirConsentimentoCookies: false,
   },
   midia: {
     hero: {
